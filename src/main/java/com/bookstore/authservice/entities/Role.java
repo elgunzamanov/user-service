@@ -1,5 +1,6 @@
 package com.bookstore.authservice.entities;
 
+import com.bookstore.authservice.entities.common.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 

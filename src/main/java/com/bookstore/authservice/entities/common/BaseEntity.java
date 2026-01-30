@@ -1,4 +1,4 @@
-package com.bookstore.authservice.entities;
+package com.bookstore.authservice.entities.common;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
