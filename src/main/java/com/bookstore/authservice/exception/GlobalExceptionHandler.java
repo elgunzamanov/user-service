@@ -1,12 +1,11 @@
 package com.bookstore.authservice.exception;
 
 import com.bookstore.authservice.dto.common.ErrorResponseDto;
-import org.jspecify.annotations.NonNull;
+import lombok.NonNull;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.FieldError;
 import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -24,19 +23,20 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	@Override
 	protected ResponseEntity<Object> handleMethodArgumentNotValid(
 		MethodArgumentNotValidException ex,
-		@NonNull HttpHeaders headers, @NonNull HttpStatusCode status,
+		@NonNull HttpHeaders headers,
+		@NonNull HttpStatusCode status,
 		@NonNull WebRequest request
 	) {
-		Map<String, String> validationErrors = new HashMap<>();
-		List<ObjectError> validationErrorList = ex.getBindingResult().getAllErrors();
+		List<String> errorMessages = ex.getBindingResult()
+			.getAllErrors()
+			.stream()
+			.map(ObjectError::getDefaultMessage)
+			.toList();
 		
-		validationErrorList.forEach((error) -> {
-			String fieldName = ((FieldError) error).getField();
-			String validationMsg = error.getDefaultMessage();
-			validationErrors.put(fieldName, validationMsg);
-		});
+		Map<String, Object> body = new HashMap<>();
+		body.put("errors", errorMessages);
 		
-		return new ResponseEntity<>(validationErrors, HttpStatus.BAD_REQUEST);
+		return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
 	}
 	
 	@ExceptionHandler(Exception.class)

@@ -13,7 +13,6 @@ import com.bookstore.authservice.service.IUserService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -67,7 +66,6 @@ public class UserServiceImpl implements IUserService {
 			.findByIdAndRoleNotAdminAndDeletedAtIsNull(id, UserRole.ADMIN.toString())
 			.orElseThrow(() -> new UserNotFoundException("User not found with ID: " + id));
 		
-		user.setDeletedAt(LocalDateTime.now());
 		userRepository.save(user);
 	}
 }
