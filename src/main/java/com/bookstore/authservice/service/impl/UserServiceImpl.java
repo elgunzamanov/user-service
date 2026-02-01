@@ -11,8 +11,10 @@ import com.bookstore.authservice.repository.RoleRepository;
 import com.bookstore.authservice.repository.UserRepository;
 import com.bookstore.authservice.service.IUserService;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.AuditorAware;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -23,6 +25,7 @@ public class UserServiceImpl implements IUserService {
 	private final UserRepository userRepository;
 	private final RoleRepository roleRepository;
 	private final UserMapper userMapper;
+	private final AuditorAware<String> auditorAware;
 	
 	@Override
 	public UserDto getUser(Long id) {
@@ -65,6 +68,9 @@ public class UserServiceImpl implements IUserService {
 		User user = userRepository
 			.findByIdAndRoleNotAdminAndDeletedAtIsNull(id, UserRole.ADMIN.toString())
 			.orElseThrow(() -> new UserNotFoundException("User not found with ID: " + id));
+		
+		user.setDeletedAt(LocalDateTime.now());
+		user.setDeletedBy(auditorAware.getCurrentAuditor().orElse("Anonymous"));
 		
 		userRepository.save(user);
 	}
