@@ -1,9 +1,12 @@
-package com.bookstore.authservice.repositories;
+package com.bookstore.authservice.repository;
 
-import com.bookstore.authservice.entities.Role;
+import com.bookstore.authservice.entity.Role;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface RoleRepository extends JpaRepository<Role, Integer> {
+	Optional<Role> findByName(String name);
 }
