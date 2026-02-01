@@ -13,7 +13,6 @@ import com.bookstore.authservice.service.IUserService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.awt.print.Book;
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.Set;
@@ -52,7 +51,7 @@ public class UserServiceImpl implements IUserService {
 		if (Objects.nonNull(userDto.getRoles())) {
 			Set<Role> newRoles = userDto.getRoles().stream()
 				.map(roleDto -> roleRepository
-					.findByName(roleDto.getName())
+					.findByName(roleDto.getName().toUpperCase())
 					.orElseThrow(() -> new RoleNotFoundException("Role not found: " + roleDto.getName()))
 				)
 				.collect(Collectors.toSet());

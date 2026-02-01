@@ -4,20 +4,23 @@ import com.bookstore.authservice.constant.UserStatus;
 import com.bookstore.authservice.dto.UserDto;
 import com.bookstore.authservice.dto.common.ResponseDto;
 import com.bookstore.authservice.service.IUserService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(path = "/api/v1", produces = {MediaType.APPLICATION_JSON_VALUE})
 @AllArgsConstructor
+@Validated
 public class UserController {
 	private final IUserService iUserService;
 	
 	@GetMapping("/users/{id}")
-	public ResponseEntity<UserDto> getBook(@PathVariable Long id) {
+	public ResponseEntity<UserDto> getUser(@PathVariable Long id) {
 		UserDto userDto = iUserService.getUser(id);
 		
 		return ResponseEntity
@@ -28,7 +31,7 @@ public class UserController {
 	@PutMapping("/users/{id}")
 	public ResponseEntity<ResponseDto> updateUser(
 		@PathVariable Long id,
-		@RequestBody UserDto userDto
+		@Valid @RequestBody UserDto userDto
 	) {
 		iUserService.updateUser(id, userDto);
 		

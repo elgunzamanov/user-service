@@ -20,7 +20,7 @@ public class Role extends BaseEntity {
 	@Column(name = "id")
 	private Integer id;
 	
-	@Column(name = "name", nullable = false, length = 50, unique = true)
+	@Column(name = "name", nullable = false, length = 30, unique = true)
 	private String name;
 	
 	@ManyToMany(mappedBy = "roles")
