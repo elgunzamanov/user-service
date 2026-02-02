@@ -44,22 +44,22 @@ CREATE TABLE IF NOT EXISTS users_roles
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4;
 
-USE usersdb;
-
-INSERT INTO users (first_name, last_name, email, password_hash, created_at, created_by)
-VALUES ('admin', 'admin', 'admin@example.com',
-		  '$2a$12$6PeTeBFXe9.9DfdPkibfpezXFUZlu2MRalB9wmeTrYB46BRIsYJE6', NOW(),
-        'Anonymous'),
-		 ('publisher', 'publisher', 'publisher@example.com',
-		  '$2a$12$.OZHG.DGZtWCmaT0q/C3qebLDLD9kXup9mXr59pESg/YQLv1nDOh6', NOW(),
-		  'Anonymous'
-		 );
-
-INSERT INTO roles (name, created_at, created_by)
-VALUES ('ADMIN', NOW(), 'Anonymous'),
-		 ('PUBLISHER', NOW(), 'Anonymous'),
-		 ('USER', NOW(), 'Anonymous');
-
-INSERT INTO users_roles (user_id, role_id)
-VALUES (1, 1),
-		 (2, 2);
+# USE usersdb;
+#
+# INSERT INTO users (first_name, last_name, email, password_hash, created_at, created_by)
+# VALUES ('admin', 'admin', 'admin@example.com',
+# 		  '$2a$12$6PeTeBFXe9.9DfdPkibfpezXFUZlu2MRalB9wmeTrYB46BRIsYJE6', NOW(),
+#         'Anonymous'),
+# 		 ('publisher', 'publisher', 'publisher@example.com',
+# 		  '$2a$12$.OZHG.DGZtWCmaT0q/C3qebLDLD9kXup9mXr59pESg/YQLv1nDOh6', NOW(),
+# 		  'Anonymous'
+# 		 );
+#
+# INSERT INTO roles (name, created_at, created_by)
+# VALUES ('ADMIN', NOW(), 'Anonymous'),
+# 		 ('PUBLISHER', NOW(), 'Anonymous'),
+# 		 ('USER', NOW(), 'Anonymous');
+#
+# INSERT INTO users_roles (user_id, role_id)
+# VALUES (1, 1),
+# 		 (2, 2);

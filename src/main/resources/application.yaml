@@ -3,7 +3,7 @@ server:
 
 spring:
    application:
-      name: auth-service
+      name: user-service
    datasource:
       url: jdbc:mysql://localhost:3306/usersdb
       username: root
@@ -36,6 +36,6 @@ eureka:
          defaultZone: http://localhost:8070/eureka/
 info:
    app:
-      name: "auth"
-      description: "Book Store Auth Microservice"
+      name: "user"
+      description: "Book Store User Microservice"
       version: 1.0.0

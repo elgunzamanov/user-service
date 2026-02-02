@@ -6,7 +6,7 @@ plugins {
 
 group = 'com.bookstore'
 version = '1.0.0'
-description = 'Authentication and authorization microservice'
+description = 'User microservice'
 
 java {
 	toolchain {
