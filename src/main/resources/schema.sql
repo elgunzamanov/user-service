@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS users
 	last_name     VARCHAR(50)  NOT NULL,
 	email         VARCHAR(150) NOT NULL,
 	password_hash VARCHAR(255) NOT NULL,
-	is_verified   BOOLEAN      NOT NULL DEFAULT FALSE,
+	is_registered BOOLEAN      NOT NULL DEFAULT FALSE,
 	created_at    TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	created_by    VARCHAR(255) NOT NULL,
 	updated_at    TIMESTAMP    NULL     DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
@@ -48,10 +48,10 @@ CREATE TABLE IF NOT EXISTS users_roles
 #
 # INSERT INTO users (first_name, last_name, email, password_hash, created_at, created_by)
 # VALUES ('admin', 'admin', 'admin@example.com',
-# 		  '$2a$12$6PeTeBFXe9.9DfdPkibfpezXFUZlu2MRalB9wmeTrYB46BRIsYJE6', NOW(),
+# 		  '{bcrypt}$2a$12$6PeTeBFXe9.9DfdPkibfpezXFUZlu2MRalB9wmeTrYB46BRIsYJE6', NOW(),
 #         'Anonymous'),
 # 		 ('publisher', 'publisher', 'publisher@example.com',
-# 		  '$2a$12$.OZHG.DGZtWCmaT0q/C3qebLDLD9kXup9mXr59pESg/YQLv1nDOh6', NOW(),
+# 		  '{bcrypt}$2a$12$.OZHG.DGZtWCmaT0q/C3qebLDLD9kXup9mXr59pESg/YQLv1nDOh6', NOW(),
 # 		  'Anonymous'
 # 		 );
 #
@@ -63,3 +63,11 @@ CREATE TABLE IF NOT EXISTS users_roles
 # INSERT INTO users_roles (user_id, role_id)
 # VALUES (1, 1),
 # 		 (2, 2);
+#
+# INSERT INTO users (first_name, last_name, email, password_hash, created_at, created_by)
+# VALUES ('Elgun', 'Zamanov', 'elgunzamanv@gmail.com',
+# 		  '{bcrypt}$2a$12$lYxAvLP021uwKigs2HeulOQiQMkhnF.h0hU/itWTU851tbTIuY9ZO', NOW(),
+#         'Anonymous');
+#
+# INSERT INTO users_roles (user_id, role_id)
+# VALUES (3, 3);

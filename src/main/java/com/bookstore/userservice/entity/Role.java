@@ -1,6 +1,7 @@
 package com.bookstore.userservice.entity;
 
 import com.bookstore.userservice.entity.common.BaseEntity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 

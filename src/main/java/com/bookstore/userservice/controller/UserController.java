@@ -1,6 +1,7 @@
 package com.bookstore.userservice.controller;
 
 import com.bookstore.userservice.constant.UserStatus;
+import com.bookstore.userservice.dto.AuthUserDto;
 import com.bookstore.userservice.dto.UserDto;
 import com.bookstore.userservice.dto.common.ErrorResponseDto;
 import com.bookstore.userservice.dto.common.ResponseDto;
@@ -54,6 +55,15 @@ public class UserController {
 		return ResponseEntity
 			.status(HttpStatus.OK)
 			.body(userDto);
+	}
+	
+	@GetMapping("/users")
+	public ResponseEntity<AuthUserDto> getUser(@RequestParam String email) {
+		AuthUserDto authUserDto = iUserService.getUser(email);
+		
+		return ResponseEntity
+			.status(HttpStatus.OK)
+			.body(authUserDto);
 	}
 	
 	@Operation(

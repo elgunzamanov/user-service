@@ -32,8 +32,8 @@ public class User extends BaseEntity {
 	@Column(name = "password_hash", nullable = false)
 	private String passwordHash;
 	
-	@Column(name = "is_verified", nullable = false)
-	private Boolean isVerified = false;
+	@Column(name = "is_registered", nullable = false)
+	private Boolean isRegistered = false;
 	
 	@ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
 	@JoinTable(
