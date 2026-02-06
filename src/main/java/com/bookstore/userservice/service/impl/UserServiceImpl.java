@@ -12,7 +12,7 @@ import com.bookstore.userservice.mapper.UserMapper;
 import com.bookstore.userservice.repository.RoleRepository;
 import com.bookstore.userservice.repository.UserRepository;
 import com.bookstore.userservice.service.IUserService;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.AuditorAware;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +22,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class UserServiceImpl implements IUserService {
 	private final UserRepository userRepository;
 	private final RoleRepository roleRepository;
