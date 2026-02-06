@@ -1,6 +1,7 @@
 package com.bookstore.userservice.service.impl;
 
-import com.bookstore.userservice.constant.common.UserRole;
+import com.bookstore.userservice.constant.UserRole;
+import com.bookstore.userservice.constant.ErrorMessage;
 import com.bookstore.userservice.dto.AuthUserDto;
 import com.bookstore.userservice.dto.UserDto;
 import com.bookstore.userservice.entity.Role;
@@ -33,7 +34,7 @@ public class UserServiceImpl implements IUserService {
 		User user = userRepository
 			.findByIdAndRoleNotAdminAndDeletedAtIsNull(id, UserRole.ADMIN.toString())
 			.orElseThrow(() -> new UserNotFoundException(
-				"User with id: " + id + " not found."
+				"User with id: " + id + " not found"
 			));
 		
 		return userMapper.toDto(user);
@@ -44,8 +45,8 @@ public class UserServiceImpl implements IUserService {
 		User user = userRepository
 			.findByEmail(email)
 			.orElseThrow(() -> new UserNotFoundException(
-				"User not found with email: " + email)
-			);
+				ErrorMessage.INVALID_CREDENTIALS.getMessage()
+			));
 		
 		return userMapper.toAuthDto(user);
 	}
@@ -53,7 +54,7 @@ public class UserServiceImpl implements IUserService {
 	@Override
 	public void updateUser(Long id, UserDto userDto) {
 		if (Objects.isNull(userDto)) {
-			throw new IllegalArgumentException("User can't be empty.");
+			throw new IllegalArgumentException("User can't be empty");
 		}
 		
 		User user = userRepository

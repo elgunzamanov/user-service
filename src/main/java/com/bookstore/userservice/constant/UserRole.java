@@ -1,4 +1,4 @@
-package com.bookstore.userservice.constant.common;
+package com.bookstore.userservice.constant;
 
 public enum UserRole {
 	ADMIN,
