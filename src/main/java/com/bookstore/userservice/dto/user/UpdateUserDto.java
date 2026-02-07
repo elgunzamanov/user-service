@@ -1,4 +1,4 @@
-package com.bookstore.userservice.dto;
+package com.bookstore.userservice.dto.user;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
@@ -15,12 +15,7 @@ import java.util.Set;
 	description = "Schema to hold User information"
 )
 @Data
-public class UserDto {
-	@Schema(
-		description = "Primary key for Users"
-	)
-	private Long id;
-	
+public class UpdateUserDto {
 	@Schema(
 		description = "User First Name in Book Store", example = "Elgun"
 	)
@@ -44,10 +39,10 @@ public class UserDto {
 	private String email;
 	
 	@Schema(
-		description = "User Verified or not in Book Store", example = "true"
+		description = "User Enabled or not in Book Store", example = "true"
 	)
-	@NotNull(message = "Verification status must be provided")
-	private Boolean isVerified;
+	@NotNull(message = "Enable status must be provided")
+	private Boolean isEnabled;
 	
 	@Schema(
 		description = "User Roles in Book Store"

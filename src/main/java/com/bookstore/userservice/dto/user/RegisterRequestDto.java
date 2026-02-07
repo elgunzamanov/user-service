@@ -1,4 +1,4 @@
-package com.bookstore.userservice.dto;
+package com.bookstore.userservice.dto.user;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;

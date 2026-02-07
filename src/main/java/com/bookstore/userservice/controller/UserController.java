@@ -1,10 +1,7 @@
 package com.bookstore.userservice.controller;
 
 import com.bookstore.userservice.constant.UserStatus;
-import com.bookstore.userservice.dto.AuthUserDto;
-import com.bookstore.userservice.dto.RegisterRequestDto;
-import com.bookstore.userservice.dto.RegisterResponseDto;
-import com.bookstore.userservice.dto.UserDto;
+import com.bookstore.userservice.dto.user.*;
 import com.bookstore.userservice.dto.common.ErrorResponse;
 import com.bookstore.userservice.dto.common.SuccessResponse;
 import com.bookstore.userservice.service.IUserService;
@@ -65,6 +62,19 @@ public class UserController {
 		return ResponseEntity.status(HttpStatus.CREATED).body(successResponse);
 	}
 	
+	//@GetMapping("/users/page/{currentPage}")
+	//public ResponseEntity<BlogResponse> getBlogs(
+	//	@PathVariable Integer currentPage,
+	//	@RequestParam Integer pageSize,
+	//	@RequestParam(required = false) String search
+	//) {
+	//	Collection collection = collectionService.getCollectionBySlug(CollectionPaths.BLOGS);
+	//	List<Category> categories = blogService.getCategoriesByCollection(collection);
+	//	BlogResponse response = blogService
+	//		.getBlogs(currentPage, pageSize, search, collection, categories);
+	//	return ResponseEntity.status(HttpStatus.OK).body(response);
+	//}
+	
 	@Operation(
 		summary = "Get User Details REST API",
 		description = "REST API to get User details based on ID"
@@ -83,12 +93,12 @@ public class UserController {
 		)
 	})
 	@GetMapping("/users/{id}")
-	public ResponseEntity<SuccessResponse<UserDto>> getUser(@PathVariable Long id) {
-		UserDto userDto = iUserService.getUser(id);
+	public ResponseEntity<SuccessResponse<GetUserDto>> getUser(@PathVariable Long id) {
+		GetUserDto getUserDto = iUserService.getUser(id);
 		
-		SuccessResponse<UserDto> successResponse = SuccessResponse.<UserDto>builder()
+		SuccessResponse<GetUserDto> successResponse = SuccessResponse.<GetUserDto>builder()
 			.status(HttpStatus.OK.value())
-			.data(userDto)
+			.data(getUserDto)
 			.build();
 		
 		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
@@ -126,9 +136,9 @@ public class UserController {
 	@PutMapping("/users/{id}")
 	public ResponseEntity<SuccessResponse<Void>> updateUser(
 		@PathVariable Long id,
-		@Valid @RequestBody UserDto userDto
+		@Valid @RequestBody UpdateUserDto updateUserDto
 	) {
-		iUserService.updateUser(id, userDto);
+		iUserService.updateUser(id, updateUserDto);
 		
 		SuccessResponse<Void> successResponse = SuccessResponse.<Void>builder()
 			.status(HttpStatus.OK.value())

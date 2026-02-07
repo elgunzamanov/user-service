@@ -1,18 +1,15 @@
 package com.bookstore.userservice.service;
 
-import com.bookstore.userservice.dto.AuthUserDto;
-import com.bookstore.userservice.dto.RegisterRequestDto;
-import com.bookstore.userservice.dto.RegisterResponseDto;
-import com.bookstore.userservice.dto.UserDto;
+import com.bookstore.userservice.dto.user.*;
 
 public interface IUserService {
 	RegisterResponseDto createUser(RegisterRequestDto registerRequestDto);
 	
-	UserDto getUser(Long id);
+	GetUserDto getUser(Long id);
 	
 	AuthUserDto getUser(String email);
 	
-	void updateUser(Long id, UserDto bookDto);
+	void updateUser(Long id, UpdateUserDto updateUserDto);
 
 	void deleteUser(Long id);
 }

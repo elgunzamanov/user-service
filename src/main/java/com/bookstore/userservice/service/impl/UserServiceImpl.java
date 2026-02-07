@@ -2,10 +2,7 @@ package com.bookstore.userservice.service.impl;
 
 import com.bookstore.userservice.constant.UserRole;
 import com.bookstore.userservice.constant.ErrorMessage;
-import com.bookstore.userservice.dto.AuthUserDto;
-import com.bookstore.userservice.dto.RegisterResponseDto;
-import com.bookstore.userservice.dto.UserDto;
-import com.bookstore.userservice.dto.RegisterRequestDto;
+import com.bookstore.userservice.dto.user.*;
 import com.bookstore.userservice.entity.Role;
 import com.bookstore.userservice.entity.User;
 import com.bookstore.userservice.exception.RoleNotFoundException;
@@ -59,14 +56,14 @@ public class UserServiceImpl implements IUserService {
 	}
 	
 	@Override
-	public UserDto getUser(Long id) {
+	public GetUserDto getUser(Long id) {
 		User user = userRepository
 			.findByIdAndRoleNotAdminAndDeletedAtIsNull(id, UserRole.ADMIN.toString())
 			.orElseThrow(() -> new UserNotFoundException(
 				"User with id: " + id + " not found"
 			));
 		
-		return userMapper.toDto(user);
+		return userMapper.toUserDto(user);
 	}
 	
 	@Override
@@ -81,8 +78,8 @@ public class UserServiceImpl implements IUserService {
 	}
 	
 	@Override
-	public void updateUser(Long id, UserDto userDto) {
-		if (Objects.isNull(userDto)) {
+	public void updateUser(Long id, UpdateUserDto updateUserDto) {
+		if (Objects.isNull(updateUserDto)) {
 			throw new IllegalArgumentException("User can't be empty");
 		}
 		
@@ -92,10 +89,10 @@ public class UserServiceImpl implements IUserService {
 				"User not found with ID: " + id
 			));
 		
-		userMapper.toEntity(userDto, user);
+		userMapper.toEntity(updateUserDto, user);
 		
-		if (Objects.nonNull(userDto.getRoles())) {
-			Set<Role> newRoles = userDto.getRoles().stream()
+		if (Objects.nonNull(updateUserDto.getRoles())) {
+			Set<Role> newRoles = updateUserDto.getRoles().stream()
 				.map(roleDto -> roleRepository
 					.findByName(roleDto.getName().toUpperCase())
 					.orElseThrow(() -> new RoleNotFoundException("Role not found: " + roleDto.getName()))
