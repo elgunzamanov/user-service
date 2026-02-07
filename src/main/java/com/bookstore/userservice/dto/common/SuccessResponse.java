@@ -11,7 +11,7 @@ import lombok.experimental.FieldDefaults;
 @Setter
 @Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class ApiResponse<T> {
+public class SuccessResponse<T> {
 	int status;
 	String message;
 	T data;

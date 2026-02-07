@@ -2,9 +2,11 @@ package com.bookstore.userservice.controller;
 
 import com.bookstore.userservice.constant.UserStatus;
 import com.bookstore.userservice.dto.AuthUserDto;
+import com.bookstore.userservice.dto.RegisterRequestDto;
+import com.bookstore.userservice.dto.RegisterResponseDto;
 import com.bookstore.userservice.dto.UserDto;
-import com.bookstore.userservice.dto.common.ErrorResponseDto;
-import com.bookstore.userservice.dto.common.ResponseDto;
+import com.bookstore.userservice.dto.common.ErrorResponse;
+import com.bookstore.userservice.dto.common.SuccessResponse;
 import com.bookstore.userservice.service.IUserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -32,6 +34,38 @@ public class UserController {
 	private final IUserService iUserService;
 	
 	@Operation(
+		summary = "Create User REST API",
+		description = "REST API to create new User inside Book Store"
+	)
+	@ApiResponses({
+		@ApiResponse(
+			responseCode = "201",
+			description = "HTTP Status CREATED"
+		),
+		@ApiResponse(
+			responseCode = "500",
+			description = "HTTP Status Internal Server Error",
+			content = @Content(
+				schema = @Schema(implementation = ErrorResponse.class)
+			)
+		)
+	})
+	@PostMapping("/users")
+	public ResponseEntity<SuccessResponse<RegisterResponseDto>> createUser(
+		@Valid @RequestBody RegisterRequestDto registerRequestDto
+	) {
+		RegisterResponseDto registerResponseDto = iUserService.createUser(registerRequestDto);
+		
+		SuccessResponse<RegisterResponseDto> successResponse = SuccessResponse.<RegisterResponseDto>builder()
+			.status(HttpStatus.CREATED.value())
+			.message(UserStatus.CREATED.getMessage())
+			.data(registerResponseDto)
+			.build();
+		
+		return ResponseEntity.status(HttpStatus.CREATED).body(successResponse);
+	}
+	
+	@Operation(
 		summary = "Get User Details REST API",
 		description = "REST API to get User details based on ID"
 	)
@@ -44,26 +78,32 @@ public class UserController {
 			responseCode = "500",
 			description = "HTTP Status Internal Server Error",
 			content = @Content(
-				schema = @Schema(implementation = ErrorResponseDto.class)
+				schema = @Schema(implementation = ErrorResponse.class)
 			)
 		)
 	})
 	@GetMapping("/users/{id}")
-	public ResponseEntity<UserDto> getUser(@PathVariable Long id) {
+	public ResponseEntity<SuccessResponse<UserDto>> getUser(@PathVariable Long id) {
 		UserDto userDto = iUserService.getUser(id);
 		
-		return ResponseEntity
-			.status(HttpStatus.OK)
-			.body(userDto);
+		SuccessResponse<UserDto> successResponse = SuccessResponse.<UserDto>builder()
+			.status(HttpStatus.OK.value())
+			.data(userDto)
+			.build();
+		
+		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	}
 	
 	@GetMapping("/users")
-	public ResponseEntity<AuthUserDto> getUser(@RequestParam String email) {
+	public ResponseEntity<SuccessResponse<AuthUserDto>> getUser(@RequestParam String email) {
 		AuthUserDto authUserDto = iUserService.getUser(email);
 		
-		return ResponseEntity
-			.status(HttpStatus.OK)
-			.body(authUserDto);
+		SuccessResponse<AuthUserDto> successResponse = SuccessResponse.<AuthUserDto>builder()
+			.status(HttpStatus.OK.value())
+			.data(authUserDto)
+			.build();
+		
+		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	}
 	
 	@Operation(
@@ -79,20 +119,23 @@ public class UserController {
 			responseCode = "500",
 			description = "HTTP Status Internal Server Error",
 			content = @Content(
-				schema = @Schema(implementation = ErrorResponseDto.class)
+				schema = @Schema(implementation = ErrorResponse.class)
 			)
 		)
 	})
 	@PutMapping("/users/{id}")
-	public ResponseEntity<ResponseDto> updateUser(
+	public ResponseEntity<SuccessResponse<Void>> updateUser(
 		@PathVariable Long id,
 		@Valid @RequestBody UserDto userDto
 	) {
 		iUserService.updateUser(id, userDto);
 		
-		return ResponseEntity
-			.status(HttpStatus.OK)
-			.body(new ResponseDto(UserStatus.UPDATED.getCode(), UserStatus.UPDATED.getMessage()));
+		SuccessResponse<Void> successResponse = SuccessResponse.<Void>builder()
+			.status(HttpStatus.OK.value())
+			.message(UserStatus.UPDATED.getMessage())
+			.build();
+		
+		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	}
 	
 	@Operation(
@@ -108,13 +151,19 @@ public class UserController {
 			responseCode = "500",
 			description = "HTTP Status Internal Server Error",
 			content = @Content(
-				schema = @Schema(implementation = ErrorResponseDto.class)
+				schema = @Schema(implementation = ErrorResponse.class)
 			)
 		)
 	})
 	@DeleteMapping("/users/{id}")
-	public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+	public ResponseEntity<SuccessResponse<Void>> deleteUser(@PathVariable Long id) {
 		iUserService.deleteUser(id);
-		return ResponseEntity.noContent().build();
+		
+		SuccessResponse<Void> successResponse = SuccessResponse.<Void>builder()
+			.status(HttpStatus.NO_CONTENT.value())
+			.message(UserStatus.DELETED.getMessage())
+			.build();
+		
+		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(successResponse);
 	}
 }

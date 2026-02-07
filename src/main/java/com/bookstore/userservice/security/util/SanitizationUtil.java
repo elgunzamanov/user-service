@@ -1,4 +1,4 @@
-package com.bookstore.authservice.security.util;
+package com.bookstore.userservice.security.util;
 
 import org.jsoup.Jsoup;
 import org.jsoup.safety.Safelist;

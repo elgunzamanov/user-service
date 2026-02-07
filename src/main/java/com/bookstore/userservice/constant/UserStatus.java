@@ -4,14 +4,13 @@ import lombok.Getter;
 
 @Getter
 public enum UserStatus {
-    CREATED("201", "User created successfully."),
-    UPDATED("200", "User updated successfully.");
-
-    private final String code;
-    private final String message;
-
-    UserStatus(String code, String message) {
-        this.code = code;
-        this.message = message;
-    }
+	CREATED("User created successfully."),
+	UPDATED("User updated successfully."),
+	DELETED("User deleted successfully.");
+	
+	private final String message;
+	
+	UserStatus(String message) {
+		this.message = message;
+	}
 }

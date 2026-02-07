@@ -3,17 +3,22 @@ package com.bookstore.userservice.service.impl;
 import com.bookstore.userservice.constant.UserRole;
 import com.bookstore.userservice.constant.ErrorMessage;
 import com.bookstore.userservice.dto.AuthUserDto;
+import com.bookstore.userservice.dto.RegisterResponseDto;
 import com.bookstore.userservice.dto.UserDto;
+import com.bookstore.userservice.dto.RegisterRequestDto;
 import com.bookstore.userservice.entity.Role;
 import com.bookstore.userservice.entity.User;
 import com.bookstore.userservice.exception.RoleNotFoundException;
+import com.bookstore.userservice.exception.UserAlreadyExistsException;
 import com.bookstore.userservice.exception.UserNotFoundException;
 import com.bookstore.userservice.mapper.UserMapper;
 import com.bookstore.userservice.repository.RoleRepository;
 import com.bookstore.userservice.repository.UserRepository;
+import com.bookstore.userservice.security.util.SanitizationUtil;
 import com.bookstore.userservice.service.IUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.AuditorAware;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -28,6 +33,30 @@ public class UserServiceImpl implements IUserService {
 	private final RoleRepository roleRepository;
 	private final UserMapper userMapper;
 	private final AuditorAware<String> auditorAware;
+	private final PasswordEncoder passwordEncoder;
+	
+	@Override
+	public RegisterResponseDto createUser(RegisterRequestDto registerRequestDto) {
+		registerRequestDto.setEmail(SanitizationUtil.sanitize(registerRequestDto.getEmail()));
+		
+		if (userRepository.existsByEmail(registerRequestDto.getEmail())) {
+			throw new UserAlreadyExistsException(
+				"This email is already registered. " +
+					"Contact support to restore a recently deleted account."
+			);
+		}
+		
+		Role userRole = roleRepository.findByName(UserRole.USER.toString())
+			.orElseThrow(() -> new RoleNotFoundException("Default role not found"));
+
+		User user = userMapper.toEntity(registerRequestDto);
+		user.setPasswordHash(passwordEncoder.encode(registerRequestDto.getPassword()));
+		user.setRoles(Set.of(userRole));
+		
+		User savedUser = userRepository.save(user);
+		
+		return userMapper.toRegisterDto(savedUser);
+	}
 	
 	@Override
 	public UserDto getUser(Long id) {
