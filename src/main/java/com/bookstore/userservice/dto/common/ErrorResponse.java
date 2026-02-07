@@ -3,6 +3,7 @@ package com.bookstore.userservice.dto.common;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import org.springframework.http.HttpStatus;
 
 import java.time.LocalDateTime;
 
@@ -14,7 +15,7 @@ import java.time.LocalDateTime;
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class ErrorResponse {
 	String path;
-	int status;
+	HttpStatus status;
 	String message;
 	
 	@JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
