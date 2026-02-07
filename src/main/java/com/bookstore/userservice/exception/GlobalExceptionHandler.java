@@ -1,6 +1,6 @@
 package com.bookstore.userservice.exception;
 
-import com.bookstore.userservice.dto.common.ErrorResponseDto;
+import com.bookstore.userservice.dto.common.ErrorResponse;
 import lombok.NonNull;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -40,22 +40,22 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	}
 	
 	@ExceptionHandler(Exception.class)
-	public ResponseEntity<ErrorResponseDto> handleGlobalException(Exception ex, WebRequest request) {
+	public ResponseEntity<ErrorResponse> handleGlobalException(Exception ex, WebRequest request) {
 		return buildErrorResponse(ex, HttpStatus.INTERNAL_SERVER_ERROR, request);
 	}
 	
 	@ExceptionHandler(UserAlreadyExistsException.class)
-	public ResponseEntity<ErrorResponseDto> handleUserAlreadyExistsException(UserAlreadyExistsException ex, WebRequest request) {
+	public ResponseEntity<ErrorResponse> handleUserAlreadyExistsException(UserAlreadyExistsException ex, WebRequest request) {
 		return buildErrorResponse(ex, HttpStatus.BAD_REQUEST, request);
 	}
 	
 	@ExceptionHandler({UserNotFoundException.class, RoleNotFoundException.class})
-	public ResponseEntity<ErrorResponseDto> handleNotFoundExceptions(Exception ex, WebRequest request) {
+	public ResponseEntity<ErrorResponse> handleNotFoundExceptions(Exception ex, WebRequest request) {
 		return buildErrorResponse(ex, HttpStatus.NOT_FOUND, request);
 	}
 	
-	private ResponseEntity<ErrorResponseDto> buildErrorResponse(Exception ex, HttpStatus status, WebRequest request) {
-		ErrorResponseDto errorResponse = new ErrorResponseDto(
+	private ResponseEntity<ErrorResponse> buildErrorResponse(Exception ex, HttpStatus status, WebRequest request) {
+		ErrorResponse errorResponse = new ErrorResponse(
 			request.getDescription(false),
 			status,
 			ex.getMessage(),
