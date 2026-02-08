@@ -28,8 +28,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static com.bookstore.userservice.util.StringUtils.normalizeSearch;
-
 @Service
 @RequiredArgsConstructor
 public class UserServiceImpl implements IUserService {
@@ -93,7 +91,7 @@ public class UserServiceImpl implements IUserService {
 	) {
 		Pageable pageable = PageRequest.of(currentPage - 1, pageSize);
 		Page<User> usersPage = userRepository
-			.findNonAdminUsers(normalizeSearch(search), UserRole.ADMIN.toString(), pageable);
+			.findNonAdminUsers(search, UserRole.ADMIN.toString(), pageable);
 		
 		List<GetUserDto> userDtos = userMapper.toUserDtos(usersPage.getContent());
 		
