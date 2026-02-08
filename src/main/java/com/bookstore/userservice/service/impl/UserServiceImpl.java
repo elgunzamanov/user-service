@@ -92,7 +92,8 @@ public class UserServiceImpl implements IUserService {
 		String search
 	) {
 		Pageable pageable = PageRequest.of(currentPage - 1, pageSize);
-		Page<User> usersPage = userRepository.findNonAdminUsers(normalizeSearch(search), pageable);
+		Page<User> usersPage = userRepository
+			.findNonAdminUsers(normalizeSearch(search), UserRole.ADMIN.toString(), pageable);
 		
 		List<GetUserDto> userDtos = userMapper.toUserDtos(usersPage.getContent());
 		

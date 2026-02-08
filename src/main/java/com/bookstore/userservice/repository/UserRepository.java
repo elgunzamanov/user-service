@@ -25,15 +25,15 @@ public interface UserRepository extends JpaRepository<User, Long> {
 	@Query("""
     SELECT DISTINCT u
     FROM User u
-    WHERE (:email IS NULL OR u.email = :email)
-      AND NOT EXISTS (
-          SELECT r
-          FROM u.roles r
-          WHERE r.name = 'ADMIN'
-      )
-    ORDER BY u.createdAt DESC""")
+    JOIN u.roles r
+    WHERE u.deletedAt IS NULL
+      AND r.name <> :excludedRole
+      AND (:email IS NULL OR u.email = :email)
+    ORDER BY u.createdAt DESC
+	""")
 	Page<User> findNonAdminUsers(
 		@Param("email") String email,
+		@Param("excludedRole") String excludedRole,
 		Pageable pageable
 	);
 }

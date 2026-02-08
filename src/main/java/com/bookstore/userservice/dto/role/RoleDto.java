@@ -1,4 +1,4 @@
-package com.bookstore.userservice.dto.user;
+package com.bookstore.userservice.dto.role;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;

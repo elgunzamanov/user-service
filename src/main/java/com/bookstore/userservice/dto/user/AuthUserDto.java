@@ -1,5 +1,6 @@
 package com.bookstore.userservice.dto.user;
 
+import com.bookstore.userservice.dto.role.RoleDto;
 import lombok.Data;
 
 import java.util.Set;

@@ -194,10 +194,10 @@ public class UserController {
 		iUserService.deleteUser(id);
 		
 		SuccessResponse<Void> successResponse = SuccessResponse.<Void>builder()
-			.status(HttpStatus.NO_CONTENT.value())
+			.status(HttpStatus.OK.value())
 			.message(UserStatus.DELETED.getMessage())
 			.build();
 		
-		return ResponseEntity.status(HttpStatus.NO_CONTENT).body(successResponse);
+		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	}
 }
