@@ -1,8 +1,8 @@
-package com.elgunzamanov.util;
+package com.bookstore.userservice.util;
 
 import java.util.Objects;
 
-public class StringUtils {
+public final class StringUtils {
 	public static String slugify(String title) {
 		if (Objects.isNull(title)) {
 			return "";
@@ -14,5 +14,12 @@ public class StringUtils {
 		slug = slug.replaceAll("\\s+", "-");
 		slug = slug.replaceAll("-+", "-");
 		return slug;
+	}
+	
+	public static String normalizeSearch(String search) {
+		if (Objects.isNull(search) || search.isBlank()) {
+			return null;
+		}
+		return slugify(search);
 	}
 }

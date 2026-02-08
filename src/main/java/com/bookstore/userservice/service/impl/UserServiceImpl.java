@@ -2,6 +2,7 @@ package com.bookstore.userservice.service.impl;
 
 import com.bookstore.userservice.constant.UserRole;
 import com.bookstore.userservice.constant.ErrorMessage;
+import com.bookstore.userservice.dto.common.PaginatedResponse;
 import com.bookstore.userservice.dto.user.*;
 import com.bookstore.userservice.entity.Role;
 import com.bookstore.userservice.entity.User;
@@ -15,13 +16,19 @@ import com.bookstore.userservice.security.util.SanitizationUtil;
 import com.bookstore.userservice.service.IUserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.AuditorAware;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import static com.bookstore.userservice.util.StringUtils.normalizeSearch;
 
 @Service
 @RequiredArgsConstructor
@@ -47,6 +54,7 @@ public class UserServiceImpl implements IUserService {
 			.orElseThrow(() -> new RoleNotFoundException("Default role not found"));
 
 		User user = userMapper.toEntity(registerRequestDto);
+		user.setEmail(registerRequestDto.getEmail().toLowerCase());
 		user.setPasswordHash(passwordEncoder.encode(registerRequestDto.getPassword()));
 		user.setRoles(Set.of(userRole));
 		
@@ -78,6 +86,24 @@ public class UserServiceImpl implements IUserService {
 	}
 	
 	@Override
+	public PaginatedResponse<GetUserDto> getUsers(
+		Integer currentPage,
+		Integer pageSize,
+		String search
+	) {
+		Pageable pageable = PageRequest.of(currentPage - 1, pageSize);
+		Page<User> usersPage = userRepository.findNonAdminUsers(normalizeSearch(search), pageable);
+		
+		List<GetUserDto> userDtos = userMapper.toUserDtos(usersPage.getContent());
+		
+		return new PaginatedResponse<>(
+			userDtos,
+			usersPage.getTotalElements(),
+			usersPage.getTotalPages()
+		);
+	}
+	
+	@Override
 	public void updateUser(Long id, UpdateUserDto updateUserDto) {
 		if (Objects.isNull(updateUserDto)) {
 			throw new IllegalArgumentException("User can't be empty");
@@ -90,8 +116,9 @@ public class UserServiceImpl implements IUserService {
 			));
 		
 		userMapper.toEntity(updateUserDto, user);
+		user.setEmail(updateUserDto.getEmail().toLowerCase());
 		
-		if (Objects.nonNull(updateUserDto.getRoles())) {
+		if (updateUserDto.getRoles() != null) {
 			Set<Role> newRoles = updateUserDto.getRoles().stream()
 				.map(roleDto -> roleRepository
 					.findByName(roleDto.getName().toUpperCase())

@@ -1,10 +1,12 @@
 package com.bookstore.userservice.controller;
 
 import com.bookstore.userservice.constant.UserStatus;
+import com.bookstore.userservice.dto.common.PaginatedResponse;
 import com.bookstore.userservice.dto.user.*;
 import com.bookstore.userservice.dto.common.ErrorResponse;
 import com.bookstore.userservice.dto.common.SuccessResponse;
 import com.bookstore.userservice.service.IUserService;
+import com.bookstore.userservice.service.impl.UserServiceImpl;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -29,6 +31,7 @@ import org.springframework.web.bind.annotation.*;
 @Validated
 public class UserController {
 	private final IUserService iUserService;
+	private final UserServiceImpl userServiceImpl;
 	
 	@Operation(
 		summary = "Create User REST API",
@@ -61,19 +64,6 @@ public class UserController {
 		
 		return ResponseEntity.status(HttpStatus.CREATED).body(successResponse);
 	}
-	
-	//@GetMapping("/users/page/{currentPage}")
-	//public ResponseEntity<BlogResponse> getBlogs(
-	//	@PathVariable Integer currentPage,
-	//	@RequestParam Integer pageSize,
-	//	@RequestParam(required = false) String search
-	//) {
-	//	Collection collection = collectionService.getCollectionBySlug(CollectionPaths.BLOGS);
-	//	List<Category> categories = blogService.getCategoriesByCollection(collection);
-	//	BlogResponse response = blogService
-	//		.getBlogs(currentPage, pageSize, search, collection, categories);
-	//	return ResponseEntity.status(HttpStatus.OK).body(response);
-	//}
 	
 	@Operation(
 		summary = "Get User Details REST API",
@@ -111,6 +101,40 @@ public class UserController {
 		SuccessResponse<AuthUserDto> successResponse = SuccessResponse.<AuthUserDto>builder()
 			.status(HttpStatus.OK.value())
 			.data(authUserDto)
+			.build();
+		
+		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
+	}
+	
+	@Operation(
+		summary = "Get User Details Paginated REST API",
+		description = "REST API to get User details paginated"
+	)
+	@ApiResponses({
+		@ApiResponse(
+			responseCode = "200",
+			description = "HTTP Status OK"
+		),
+		@ApiResponse(
+			responseCode = "500",
+			description = "HTTP Status Internal Server Error",
+			content = @Content(
+				schema = @Schema(implementation = ErrorResponse.class)
+			)
+		)
+	})
+	@GetMapping("/users/page/{currentPage}")
+	public ResponseEntity<SuccessResponse<PaginatedResponse<GetUserDto>>> getUsers(
+		@PathVariable Integer currentPage,
+		@RequestParam Integer pageSize,
+		@RequestParam(required = false) String search
+	) {
+		PaginatedResponse<GetUserDto> paginatedResponse = userServiceImpl
+			.getUsers(currentPage, pageSize, search);
+		
+		SuccessResponse<PaginatedResponse<GetUserDto>> successResponse = SuccessResponse.<PaginatedResponse<GetUserDto>>builder()
+			.status(HttpStatus.OK.value())
+			.data(paginatedResponse)
 			.build();
 		
 		return ResponseEntity.status(HttpStatus.OK).body(successResponse);

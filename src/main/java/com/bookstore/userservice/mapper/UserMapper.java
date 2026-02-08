@@ -4,11 +4,15 @@ import com.bookstore.userservice.dto.user.*;
 import com.bookstore.userservice.entity.User;
 import org.mapstruct.*;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface UserMapper {
 	User toEntity(RegisterRequestDto registerRequestDto);
 	
 	GetUserDto toUserDto(User user);
+	
+	List<GetUserDto> toUserDtos(List<User> users);
 	
 	RegisterResponseDto toRegisterDto(User user);
 	
