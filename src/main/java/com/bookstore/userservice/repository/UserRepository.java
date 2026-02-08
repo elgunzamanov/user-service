@@ -23,14 +23,14 @@ public interface UserRepository extends JpaRepository<User, Long> {
 	boolean existsByEmail(String email);
 	
 	@Query("""
-    SELECT DISTINCT u
+    SELECT u
     FROM User u
-    JOIN u.roles r
     WHERE u.deletedAt IS NULL
-      AND r.name <> :excludedRole
-      AND (:email IS NULL OR u.email = :email)
-    ORDER BY u.createdAt DESC
-	""")
+      AND (:email IS NULL OR :email = '' OR u.email = :email)
+      AND NOT EXISTS (
+          SELECT 1 FROM u.roles r WHERE r.name = :excludedRole
+      )
+    ORDER BY u.createdAt DESC""")
 	Page<User> findNonAdminUsers(
 		@Param("email") String email,
 		@Param("excludedRole") String excludedRole,
