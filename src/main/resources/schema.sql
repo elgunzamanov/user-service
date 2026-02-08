@@ -47,13 +47,13 @@ CREATE TABLE IF NOT EXISTS users_roles
 
 # USE usersdb;
 #
-# INSERT INTO users (first_name, last_name, email, password_hash, created_at, created_by)
+# INSERT INTO users (first_name, last_name, email, password_hash, is_verified, created_at, created_by)
 # VALUES ('admin', 'admin', 'admin@example.com',
-# 		  '{bcrypt}$2a$12$6PeTeBFXe9.9DfdPkibfpezXFUZlu2MRalB9wmeTrYB46BRIsYJE6', NOW(),
-#         'Anonymous'),
+# 		  '{bcrypt}$2a$12$6PeTeBFXe9.9DfdPkibfpezXFUZlu2MRalB9wmeTrYB46BRIsYJE6', true,
+#         NOW(), 'Anonymous'),
 # 		 ('publisher', 'publisher', 'publisher@example.com',
-# 		  '{bcrypt}$2a$12$.OZHG.DGZtWCmaT0q/C3qebLDLD9kXup9mXr59pESg/YQLv1nDOh6', NOW(),
-# 		  'Anonymous'
+# 		  '{bcrypt}$2a$12$.OZHG.DGZtWCmaT0q/C3qebLDLD9kXup9mXr59pESg/YQLv1nDOh6', true,
+# 		  NOW(),'Anonymous'
 # 		 );
 #
 # INSERT INTO roles (name, created_at, created_by)
@@ -67,7 +67,7 @@ CREATE TABLE IF NOT EXISTS users_roles
 #
 # INSERT INTO users (first_name, last_name, email, password_hash, created_at, created_by)
 # VALUES ('Elgun', 'Zamanov', 'elgunzamanv@gmail.com',
-# 		  '{bcrypt}$2a$12$lYxAvLP021uwKigs2HeulOQiQMkhnF.h0hU/itWTU851tbTIuY9ZO', NOW(),
+# 		  '{bcrypt}$2a$12$T63awGWnwO5rFVlYyZDAFehZfcc0bPM2s7PdL4WMPCAy44ywwC0qq', NOW(),
 #         'Anonymous');
 #
 # INSERT INTO users_roles (user_id, role_id)
