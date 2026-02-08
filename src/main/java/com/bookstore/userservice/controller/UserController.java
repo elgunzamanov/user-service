@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.*;
 	description = "REST APIs in Book Store to GET, UPDATE AND DELETE user details"
 )
 @RestController
-@RequestMapping(path = "/api/v1", produces = {MediaType.APPLICATION_JSON_VALUE})
+@RequestMapping(path = "/users", produces = {MediaType.APPLICATION_JSON_VALUE})
 @RequiredArgsConstructor
 @Validated
 public class UserController {
@@ -50,7 +50,7 @@ public class UserController {
 			)
 		)
 	})
-	@PostMapping("/users")
+	@PostMapping
 	public ResponseEntity<SuccessResponse<RegisterResponseDto>> createUser(
 		@Valid @RequestBody RegisterRequestDto registerRequestDto
 	) {
@@ -82,7 +82,7 @@ public class UserController {
 			)
 		)
 	})
-	@GetMapping("/users/{id}")
+	@GetMapping("/{id}")
 	public ResponseEntity<SuccessResponse<GetUserDto>> getUser(@PathVariable Long id) {
 		GetUserDto getUserDto = iUserService.getUser(id);
 		
@@ -94,7 +94,7 @@ public class UserController {
 		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
 	}
 	
-	@GetMapping("/users")
+	@GetMapping
 	public ResponseEntity<SuccessResponse<AuthUserDto>> getUser(@RequestParam String email) {
 		AuthUserDto authUserDto = iUserService.getUser(email);
 		
@@ -123,7 +123,7 @@ public class UserController {
 			)
 		)
 	})
-	@GetMapping("/users/page/{currentPage}")
+	@GetMapping("/page/{currentPage}")
 	public ResponseEntity<SuccessResponse<PaginatedResponse<GetUserDto>>> getUsers(
 		@PathVariable Integer currentPage,
 		@RequestParam Integer pageSize,
@@ -157,7 +157,7 @@ public class UserController {
 			)
 		)
 	})
-	@PutMapping("/users/{id}")
+	@PutMapping("/{id}")
 	public ResponseEntity<SuccessResponse<Void>> updateUser(
 		@PathVariable Long id,
 		@Valid @RequestBody UpdateUserDto updateUserDto
@@ -189,7 +189,7 @@ public class UserController {
 			)
 		)
 	})
-	@DeleteMapping("/users/{id}")
+	@DeleteMapping("/{id}")
 	public ResponseEntity<SuccessResponse<Void>> deleteUser(@PathVariable Long id) {
 		iUserService.deleteUser(id);
 		
