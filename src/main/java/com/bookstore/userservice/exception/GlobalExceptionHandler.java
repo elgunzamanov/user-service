@@ -31,10 +31,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 			.map(ObjectError::getDefaultMessage)
 			.toList();
 		
-		Map<String, Object> body = new HashMap<>();
-		body.put("errors", errorMessages);
+		String combinedMessage = String.join("<br/>", errorMessages);
 		
-		return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+		ErrorResponse errorResponse = new ErrorResponse(
+			request.getDescription(false),
+			HttpStatus.BAD_REQUEST.value(),
+			combinedMessage,
+			LocalDateTime.now()
+		);
+		
+		return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
 	}
 	
 	@ExceptionHandler(Exception.class)
@@ -55,7 +61,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	private ResponseEntity<ErrorResponse> buildErrorResponse(Exception ex, HttpStatus status, WebRequest request) {
 		ErrorResponse errorResponse = new ErrorResponse(
 			request.getDescription(false),
-			status,
+			status.value(),
 			ex.getMessage(),
 			LocalDateTime.now()
 		);
