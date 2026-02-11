@@ -3,12 +3,14 @@ package com.bookstore.userservice.dto.user;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
+import java.time.LocalDateTime;
+
 @Schema(
 	name = "User Registration",
 	description = "Schema to hold User Registration information"
 )
 @Data
-public class RegisterResponseDto {
+public class SignUpResponse {
 	@Schema(
 		description = "User First Name in Book Store"
 	)
@@ -23,4 +25,9 @@ public class RegisterResponseDto {
 		description = "User Email Address in Book Store"
 	)
 	private String email;
+	
+	@Schema(
+		description = "User Verification Token Expire Time in Book Store when Sign Up"
+	)
+	private LocalDateTime verificationTokenExpiresAt;
 }

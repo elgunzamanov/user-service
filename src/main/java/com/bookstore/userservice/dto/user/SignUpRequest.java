@@ -1,10 +1,7 @@
 package com.bookstore.userservice.dto.user;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 
 @Schema(
@@ -12,7 +9,7 @@ import lombok.Data;
 	description = "Schema to hold User Registration information"
 )
 @Data
-public class RegisterRequestDto {
+public final class SignUpRequest {
 	@Schema(
 		description = "User First Name in Book Store", example = "Elgun"
 	)
@@ -49,4 +46,11 @@ public class RegisterRequestDto {
 		message = "Password must not contain spaces"
 	)
 	private String password;
+	
+	@Schema(
+		description = "Whether the user accepted Terms and Conditions",
+		example = "true"
+	)
+	@AssertTrue(message = "You must accept Terms and Conditions")
+	private Boolean acceptTerms;
 }

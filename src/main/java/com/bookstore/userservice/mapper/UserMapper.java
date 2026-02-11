@@ -8,15 +8,15 @@ import java.util.List;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface UserMapper {
-	User toEntity(RegisterRequestDto registerRequestDto);
+	User toEntity(SignUpRequest signUpRequest);
 	
 	GetUserDto toUserDto(User user);
 	
 	List<GetUserDto> toUserDtos(List<User> users);
 	
-	RegisterResponseDto toRegisterDto(User user);
+	SignUpResponse toSignUpDto(User user);
 	
-	AuthUserDto toAuthDto(User user);
+	UserAuthInfo toAuthDto(User user);
 	
 	@BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 	@Mapping(target = "id", ignore = true)

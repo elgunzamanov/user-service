@@ -3,7 +3,7 @@ package com.bookstore.userservice.controller;
 import com.bookstore.userservice.dto.common.ErrorResponse;
 import com.bookstore.userservice.dto.common.SuccessResponse;
 import com.bookstore.userservice.dto.role.GetRoleDto;
-import com.bookstore.userservice.service.IRoleService;
+import com.bookstore.userservice.service.RoleService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -28,7 +28,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @Validated
 public class RoleController {
-	private final IRoleService iRoleService;
+	private final RoleService roleService;
 	
 	@Operation(
 		summary = "Get User Roles REST API",
@@ -49,7 +49,7 @@ public class RoleController {
 	})
 	@GetMapping
 	public ResponseEntity<SuccessResponse<List<GetRoleDto>>> getAllRoles() {
-		List<GetRoleDto> allRolesDto = iRoleService.getAllRoles();
+		List<GetRoleDto> allRolesDto = roleService.getAllRoles();
 		
 		SuccessResponse<List<GetRoleDto>> successResponse = SuccessResponse.<List<GetRoleDto>>builder()
 			.status(HttpStatus.OK.value())

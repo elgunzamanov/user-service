@@ -14,7 +14,7 @@ import java.util.List;
 @AllArgsConstructor
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class PaginatedResponse<T> {
+public final class PaginatedResponse<T> {
 	List<T> content;
 	Long totalElements;
 	Integer totalPages;

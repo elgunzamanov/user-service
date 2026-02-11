@@ -1,12 +1,12 @@
 package com.bookstore.userservice.controller;
 
 import com.bookstore.userservice.constant.UserStatus;
+import com.bookstore.userservice.dto.auth.VerificationTokenRequest;
 import com.bookstore.userservice.dto.common.PaginatedResponse;
 import com.bookstore.userservice.dto.user.*;
 import com.bookstore.userservice.dto.common.ErrorResponse;
 import com.bookstore.userservice.dto.common.SuccessResponse;
-import com.bookstore.userservice.service.IUserService;
-import com.bookstore.userservice.service.impl.UserServiceImpl;
+import com.bookstore.userservice.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -30,11 +30,10 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @Validated
 public class UserController {
-	private final IUserService iUserService;
-	private final UserServiceImpl userServiceImpl;
+	private final UserService userService;
 	
 	@Operation(
-		summary = "Create User REST API",
+		summary = "Create User REST API for Sign Up",
 		description = "REST API to create new User inside Book Store"
 	)
 	@ApiResponses({
@@ -51,18 +50,8 @@ public class UserController {
 		)
 	})
 	@PostMapping
-	public ResponseEntity<SuccessResponse<RegisterResponseDto>> createUser(
-		@Valid @RequestBody RegisterRequestDto registerRequestDto
-	) {
-		RegisterResponseDto registerResponseDto = iUserService.createUser(registerRequestDto);
-		
-		SuccessResponse<RegisterResponseDto> successResponse = SuccessResponse.<RegisterResponseDto>builder()
-			.status(HttpStatus.CREATED.value())
-			.message(UserStatus.CREATED.getMessage())
-			.data(registerResponseDto)
-			.build();
-		
-		return ResponseEntity.status(HttpStatus.CREATED).body(successResponse);
+	public SignUpResponse createUser(@Valid @RequestBody SignUpRequest signUpRequest) {
+		return userService.createUser(signUpRequest);
 	}
 	
 	@Operation(
@@ -84,7 +73,7 @@ public class UserController {
 	})
 	@GetMapping("/{id}")
 	public ResponseEntity<SuccessResponse<GetUserDto>> getUser(@PathVariable Long id) {
-		GetUserDto getUserDto = iUserService.getUser(id);
+		GetUserDto getUserDto = userService.getUser(id);
 		
 		SuccessResponse<GetUserDto> successResponse = SuccessResponse.<GetUserDto>builder()
 			.status(HttpStatus.OK.value())
@@ -95,15 +84,23 @@ public class UserController {
 	}
 	
 	@GetMapping
-	public ResponseEntity<SuccessResponse<AuthUserDto>> getUser(@RequestParam String email) {
-		AuthUserDto authUserDto = iUserService.getUser(email);
-		
-		SuccessResponse<AuthUserDto> successResponse = SuccessResponse.<AuthUserDto>builder()
-			.status(HttpStatus.OK.value())
-			.data(authUserDto)
-			.build();
-		
-		return ResponseEntity.status(HttpStatus.OK).body(successResponse);
+	public UserAuthInfo getUser(@RequestParam String email) {
+		return userService.getUser(email);
+	}
+	
+	@PutMapping("/verification-token")
+	public void updateVerificationToken(@RequestBody VerificationTokenRequest verificationTokenRequest) {
+		userService.updateVerificationToken(verificationTokenRequest);
+	}
+	
+	@GetMapping("/verification-token")
+	public SignUpResponse getUserByVerificationToken(@RequestParam String verificationToken) {
+		return userService.getUserByVerificationToken(verificationToken);
+	}
+	
+	@PutMapping
+	public void markUserAsVerified(@RequestParam String email) {
+		userService.markUserAsVerified(email);
 	}
 	
 	@Operation(
@@ -129,7 +126,7 @@ public class UserController {
 		@RequestParam Integer pageSize,
 		@RequestParam(required = false) String search
 	) {
-		PaginatedResponse<GetUserDto> paginatedResponse = userServiceImpl
+		PaginatedResponse<GetUserDto> paginatedResponse = userService
 			.getUsers(currentPage, pageSize, search);
 		
 		SuccessResponse<PaginatedResponse<GetUserDto>> successResponse = SuccessResponse.<PaginatedResponse<GetUserDto>>builder()
@@ -162,7 +159,7 @@ public class UserController {
 		@PathVariable Long id,
 		@Valid @RequestBody UpdateUserDto updateUserDto
 	) {
-		iUserService.updateUser(id, updateUserDto);
+		userService.updateUser(id, updateUserDto);
 		
 		SuccessResponse<Void> successResponse = SuccessResponse.<Void>builder()
 			.status(HttpStatus.OK.value())
@@ -191,7 +188,7 @@ public class UserController {
 	})
 	@DeleteMapping("/{id}")
 	public ResponseEntity<SuccessResponse<Void>> deleteUser(@PathVariable Long id) {
-		iUserService.deleteUser(id);
+		userService.deleteUser(id);
 		
 		SuccessResponse<Void> successResponse = SuccessResponse.<Void>builder()
 			.status(HttpStatus.OK.value())

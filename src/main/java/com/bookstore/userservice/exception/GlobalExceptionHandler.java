@@ -50,12 +50,22 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	
 	@ExceptionHandler(UserAlreadyExistsException.class)
 	public ResponseEntity<ErrorResponse> handleUserAlreadyExistsException(UserAlreadyExistsException ex, WebRequest request) {
-		return buildErrorResponse(ex, HttpStatus.BAD_REQUEST, request);
+		return buildErrorResponse(ex, HttpStatus.CONFLICT, request);
 	}
 	
 	@ExceptionHandler({UserNotFoundException.class, RoleNotFoundException.class})
 	public ResponseEntity<ErrorResponse> handleNotFoundExceptions(Exception ex, WebRequest request) {
 		return buildErrorResponse(ex, HttpStatus.NOT_FOUND, request);
+	}
+	
+	@ExceptionHandler(NotAcceptedTermsException.class)
+	public ResponseEntity<ErrorResponse> handleNotAcceptedTermsException(NotAcceptedTermsException ex, WebRequest request) {
+		return buildErrorResponse(ex, HttpStatus.BAD_REQUEST, request);
+	}
+	
+	@ExceptionHandler(InvalidVerificationToken.class)
+	public ResponseEntity<ErrorResponse> handleInvalidVerificationToken(InvalidVerificationToken ex, WebRequest request) {
+		return buildErrorResponse(ex, HttpStatus.BAD_REQUEST, request);
 	}
 	
 	private ResponseEntity<ErrorResponse> buildErrorResponse(Exception ex, HttpStatus status, WebRequest request) {

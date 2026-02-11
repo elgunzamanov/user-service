@@ -36,4 +36,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
 		@Param("excludedRole") String excludedRole,
 		Pageable pageable
 	);
+	
+	Optional<User> findByVerificationToken(String verificationToken);
 }
