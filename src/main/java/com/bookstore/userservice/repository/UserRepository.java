@@ -3,6 +3,7 @@ package com.bookstore.userservice.repository;
 import com.bookstore.userservice.entity.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -12,8 +13,13 @@ import java.util.Optional;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
-	@Query("SELECT u FROM User u JOIN u.roles r WHERE u.id = :id AND r.name <> :roleName AND u.deletedAt IS NULL")
-	Optional<User> findByIdAndRoleNotAdminAndDeletedAtIsNull(
+	@Query("""
+			SELECT u FROM User u
+			WHERE u.id = :id
+			AND u.deletedAt IS NULL
+			AND NOT EXISTS (SELECT r FROM u.roles r WHERE r.name = :roleName)
+		""")
+	Optional<User> findById(
 		@Param("id") Long id,
 		@Param("roleName") String roleName
 	);
@@ -22,17 +28,16 @@ public interface UserRepository extends JpaRepository<User, Long> {
 	
 	boolean existsByEmail(String email);
 	
+	@EntityGraph(attributePaths = {"roles"})
 	@Query("""
-    SELECT u
-    FROM User u
-    WHERE u.deletedAt IS NULL
-      AND (:email IS NULL OR :email = '' OR u.email = :email)
-      AND NOT EXISTS (
-          SELECT 1 FROM u.roles r WHERE r.name = :excludedRole
-      )
-    ORDER BY u.createdAt DESC""")
-	Page<User> findNonAdminUsers(
-		@Param("email") String email,
+		SELECT u
+		FROM User u
+		WHERE u.deletedAt IS NULL
+		  AND(:search IS NULL OR :search = ''
+		    OR LOWER(u.email) LIKE LOWER(CONCAT('%', :search, '%')))
+		  AND NOT EXISTS (SELECT 1 FROM u.roles r2 WHERE r2.name = :excludedRole)""")
+	Page<User> findUsers(
+		@Param("search") String search,
 		@Param("excludedRole") String excludedRole,
 		Pageable pageable
 	);

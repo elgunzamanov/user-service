@@ -4,15 +4,14 @@ import com.bookstore.userservice.dto.user.*;
 import com.bookstore.userservice.entity.User;
 import org.mapstruct.*;
 
-import java.util.List;
-
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface UserMapper {
 	User toEntity(SignUpRequest signUpRequest);
 	
 	GetUserDto toUserDto(User user);
 	
-	List<GetUserDto> toUserDtos(List<User> users);
+	@Mapping(target = "roles", expression = "java(user.getRoles().stream().map(r -> r.getName()).toList())")
+	UserListProjection toUserListProjection(User user);
 	
 	SignUpResponse toSignUpDto(User user);
 	

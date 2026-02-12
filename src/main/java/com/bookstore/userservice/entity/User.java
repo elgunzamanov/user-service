@@ -13,7 +13,7 @@ import java.util.Set;
 @Table(name = "users")
 @Getter
 @Setter
-@ToString
+@ToString(exclude = "roles")
 @AllArgsConstructor
 @NoArgsConstructor
 public class User extends BaseEntity {
@@ -30,6 +30,13 @@ public class User extends BaseEntity {
 	
 	@Column(name = "email", length = 150, nullable = false, unique = true)
 	private String email;
+	
+	@PrePersist @PreUpdate
+	public void normalize() {
+		if (email != null) {
+			email = email.toLowerCase();
+		}
+	}
 	
 	@Column(name = "password_hash", nullable = false)
 	private String passwordHash;
@@ -53,7 +60,7 @@ public class User extends BaseEntity {
 	@Column(name = "accept_terms_at", nullable = false, updatable = false)
 	private LocalDateTime acceptTermsAt;
 	
-	@ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
+	@ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
 	@JoinTable(
 		name = "users_roles",
 		joinColumns = @JoinColumn(name = "user_id", referencedColumnName = "id"),

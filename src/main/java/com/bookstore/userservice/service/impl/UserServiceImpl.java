@@ -1,7 +1,7 @@
 package com.bookstore.userservice.service.impl;
 
 import com.bookstore.userservice.constant.UserRole;
-import com.bookstore.userservice.dto.auth.VerificationTokenRequest;
+import com.bookstore.userservice.dto.auth.VerificationToken;
 import com.bookstore.userservice.dto.common.PaginatedResponse;
 import com.bookstore.userservice.dto.user.*;
 import com.bookstore.userservice.entity.Role;
@@ -19,10 +19,10 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -38,6 +38,7 @@ public class UserServiceImpl implements UserService {
 	private final PasswordEncoder passwordEncoder;
 	
 	@Override
+	@Transactional
 	public SignUpResponse createUser(SignUpRequest signUpRequest) {
 		if (Boolean.FALSE.equals(signUpRequest.getAcceptTerms())) {
 			throw new NotAcceptedTermsException(TERMS_NOT_ACCEPTED.getMessage());
@@ -65,37 +66,33 @@ public class UserServiceImpl implements UserService {
 	
 	@Override
 	public GetUserDto getUser(Long id) {
-		User user = userRepository
-			.findByIdAndRoleNotAdminAndDeletedAtIsNull(id, UserRole.ADMIN.toString())
-			.orElseThrow(() -> new UserNotFoundException(
-				"User with id: " + id + " not found"
-			));
+		User user = userRepository.findById(id, UserRole.ADMIN.toString())
+			.orElseThrow(() -> new UserNotFoundException(USER_NOT_FOUND.getMessage()));
 		
 		return userMapper.toUserDto(user);
 	}
 	
 	@Override
 	public UserAuthInfo getUser(String email) {
-		User user = userRepository
-			.findByEmail(email)
-			.orElseThrow(() -> new UserNotFoundException(
-				INVALID_CREDENTIALS.getMessage()
-			));
+		User user = userRepository.findByEmail(email)
+			.orElseThrow(() -> new UserNotFoundException(USER_NOT_FOUND.getMessage()));
 		
 		return userMapper.toAuthDto(user);
 	}
 	
 	@Override
-	public void updateVerificationToken(VerificationTokenRequest verificationTokenRequest) {
+	@Transactional
+	public void updateVerificationToken(VerificationToken verificationToken) {
 		User user = userRepository
-			.findByEmail(verificationTokenRequest.email())
+			.findByEmail(verificationToken.email())
 			.orElseThrow(() -> new UserNotFoundException(USER_NOT_FOUND.getMessage()));
 		
-		user.setVerificationToken(verificationTokenRequest.token());
-		user.setVerificationTokenExpiresAt(verificationTokenRequest.expiresAt());
+		user.setVerificationToken(verificationToken.token());
+		user.setVerificationTokenExpiresAt(verificationToken.expiresAt());
 		userRepository.save(user);
 	}
 	
+	@Override
 	public SignUpResponse getUserByVerificationToken(String verificationToken) {
 		User user = userRepository.findByVerificationToken(verificationToken)
 			.orElseThrow(() -> new InvalidVerificationToken(INVALID_VERIFICATION_TOKEN.getMessage()));
@@ -103,67 +100,67 @@ public class UserServiceImpl implements UserService {
 		return userMapper.toSignUpDto(user);
 	}
 	
+	@Override
+	@Transactional
 	public void markUserAsVerified(String email) {
-		User user = userRepository.findByEmail(email).orElseThrow(() -> new UserNotFoundException(
-			USER_NOT_FOUND.getMessage()
-		));
+		User user = userRepository.findByEmail(email)
+			.orElseThrow(() -> new UserNotFoundException(USER_NOT_FOUND.getMessage()));
 		
 		user.setIsVerified(true);
 		userRepository.save(user);
 	}
 	
 	@Override
-	public PaginatedResponse<GetUserDto> getUsers(
+	public PaginatedResponse<UserListProjection> getUsers(
 		Integer currentPage,
 		Integer pageSize,
 		String search
 	) {
 		Pageable pageable = PageRequest.of(currentPage - 1, pageSize);
-		Page<User> usersPage = userRepository
-			.findNonAdminUsers(search, UserRole.ADMIN.toString(), pageable);
 		
-		List<GetUserDto> userDtos = userMapper.toUserDtos(usersPage.getContent());
+		Page<User> usersPage = userRepository.findUsers(search, UserRole.ADMIN.toString(), pageable);
+		
+		List<UserListProjection> dtoList = usersPage
+			.stream()
+			.map(userMapper::toUserListProjection)
+			.toList();
 		
 		return new PaginatedResponse<>(
-			userDtos,
+			dtoList,
 			usersPage.getTotalElements(),
 			usersPage.getTotalPages()
 		);
 	}
 	
 	@Override
+	@Transactional
 	public void updateUser(Long id, UpdateUserDto updateUserDto) {
-		if (Objects.isNull(updateUserDto)) {
-			throw new IllegalArgumentException("User can't be empty");
-		}
-		
 		User user = userRepository
-			.findByIdAndRoleNotAdminAndDeletedAtIsNull(id, UserRole.ADMIN.toString())
-			.orElseThrow(() -> new UserNotFoundException(
-				"User not found with ID: " + id
-			));
+			.findById(id, UserRole.ADMIN.toString())
+			.orElseThrow(() -> new UserNotFoundException(USER_NOT_FOUND.getMessage()));
 		
 		userMapper.toEntity(updateUserDto, user);
-		user.setEmail(updateUserDto.getEmail().toLowerCase());
 		
-		if (updateUserDto.getRoles() != null) {
-			Set<Role> newRoles = updateUserDto.getRoles().stream()
-				.map(roleDto -> roleRepository
-					.findByName(roleDto.getName().toUpperCase())
-					.orElseThrow(() -> new RoleNotFoundException("Role not found: " + roleDto.getName()))
-				)
-				.collect(Collectors.toSet());
-			user.setRoles(newRoles);
+		Set<String> roleNames = updateUserDto.getRoles()
+			.stream()
+			.map(r -> r.getName().toUpperCase())
+			.collect(Collectors.toSet());
+		
+		Set<Role> roles = roleRepository.findByNameIn(roleNames);
+		
+		if (roles.size() != roleNames.size()) {
+			throw new RoleNotFoundException(ROLE_NOT_FOUND.getMessage());
 		}
 		
 		userRepository.save(user);
 	}
 	
 	@Override
+	@Transactional
 	public void deleteUser(Long id) {
 		User user = userRepository
-			.findByIdAndRoleNotAdminAndDeletedAtIsNull(id, UserRole.ADMIN.toString())
-			.orElseThrow(() -> new UserNotFoundException("User not found with ID: " + id));
+			.findById(id, UserRole.ADMIN.toString())
+			.orElseThrow(() -> new UserNotFoundException(USER_NOT_FOUND.getMessage()));
 		
 		user.setDeletedAt(LocalDateTime.now());
 		user.setDeletedBy(auditorAware.getCurrentAuditor().orElse("Anonymous"));

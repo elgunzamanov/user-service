@@ -15,11 +15,11 @@ public class RoleDto {
 	@Schema(
 		description = "User Roles of Book Store", example = "PUBLISHER"
 	)
-	@NotBlank(message = "Role name must not be blank")
-	@Size(min = 3, max = 30, message = "Role name must be between 3 and 30 characters")
+	@NotBlank(message = "Role name is required.")
+	@Size(min = 3, max = 30, message = "Role name must be between 3 and 30 characters.")
 	@Pattern(
 		regexp = "^[A-Z_]+$",
-		message = "Role name must contain only uppercase letters and underscores"
+		message = "Role name must contain only uppercase letters and underscores."
 	)
 	private String name;
 }

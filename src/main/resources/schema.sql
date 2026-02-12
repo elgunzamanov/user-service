@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS users_roles
 #
 # INSERT INTO users (first_name, last_name, email, password_hash, created_at, created_by)
 # VALUES ('Elgun', 'Zamanov', 'elgunzamanv@gmail.com',
-# 		  '{bcrypt}$2a$12$T63awGWnwO5rFVlYyZDAFehZfcc0bPM2s7PdL4WMPCAy44ywwC0qq', NOW(),
+# 		  '{bcrypt}$2a$12$vnTIgtuPwrqDrZAIu6hnSOz5VAtkmG8GPRSIAHs7d1FiwOk2f0Jp6', NOW(),
 # 		  'Anonymous');
 #
 # INSERT INTO users_roles (user_id, role_id)

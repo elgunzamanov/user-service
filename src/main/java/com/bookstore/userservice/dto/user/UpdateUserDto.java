@@ -20,36 +20,36 @@ public class UpdateUserDto {
 	@Schema(
 		description = "User First Name in Book Store", example = "Elgun"
 	)
-	@NotBlank(message = "First name must not be blank")
-	@Size(min = 2, max = 50, message = "First name must be between 2 and 50 characters")
+	@NotBlank(message = "First name is required.")
+	@Size(min = 2, max = 50, message = "First name must be between 2 and 50 characters.")
 	private String firstName;
 	
 	@Schema(
 		description = "User Last Name in Book Store", example = "Zamanov"
 	)
-	@NotBlank(message = "Last name must not be blank")
-	@Size(min = 2, max = 50, message = "Last name must be between 2 and 50 characters")
+	@NotBlank(message = "Last name is required.")
+	@Size(min = 2, max = 50, message = "Last name must be between 2 and 50 characters.")
 	private String lastName;
 	
 	@Schema(
 		description = "User Email Address in Book Store", example = "elgunzamanv@gmail.com"
 	)
-	@NotBlank(message = "Email must not be blank")
-	@Email(message = "Email format is invalid")
-	@Size(max = 150, message = "Email must not exceed 150 characters")
+	@NotBlank(message = "Email is required.")
+	@Email(message = "Email format is invalid.")
+	@Size(max = 150, message = "Email must not exceed 150 characters.")
 	private String email;
 	
 	@Schema(
 		description = "User Enabled or not in Book Store", example = "true"
 	)
-	@NotNull(message = "Enable status must be provided")
+	@NotNull(message = "Enable status must be provided.")
 	private Boolean isEnabled;
 	
 	@Schema(
 		description = "User Roles in Book Store"
 	)
-	@NotNull(message = "Roles must be provided")
-	@Size(min = 1, message = "User must have at least one role")
+	@NotNull(message = "Roles must be provided.")
+	@Size(min = 1, message = "User must have at least one role.")
 	@Valid
 	private Set<RoleDto> roles;
 }

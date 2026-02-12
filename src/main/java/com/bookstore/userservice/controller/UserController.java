@@ -1,7 +1,7 @@
 package com.bookstore.userservice.controller;
 
 import com.bookstore.userservice.constant.UserStatus;
-import com.bookstore.userservice.dto.auth.VerificationTokenRequest;
+import com.bookstore.userservice.dto.auth.VerificationToken;
 import com.bookstore.userservice.dto.common.PaginatedResponse;
 import com.bookstore.userservice.dto.user.*;
 import com.bookstore.userservice.dto.common.ErrorResponse;
@@ -50,7 +50,7 @@ public class UserController {
 		)
 	})
 	@PostMapping
-	public SignUpResponse createUser(@Valid @RequestBody SignUpRequest signUpRequest) {
+	public SignUpResponse createUser(@RequestBody SignUpRequest signUpRequest) {
 		return userService.createUser(signUpRequest);
 	}
 	
@@ -89,8 +89,8 @@ public class UserController {
 	}
 	
 	@PutMapping("/verification-token")
-	public void updateVerificationToken(@RequestBody VerificationTokenRequest verificationTokenRequest) {
-		userService.updateVerificationToken(verificationTokenRequest);
+	public void updateVerificationToken(@RequestBody VerificationToken verificationToken) {
+		userService.updateVerificationToken(verificationToken);
 	}
 	
 	@GetMapping("/verification-token")
@@ -121,15 +121,16 @@ public class UserController {
 		)
 	})
 	@GetMapping("/page/{currentPage}")
-	public ResponseEntity<SuccessResponse<PaginatedResponse<GetUserDto>>> getUsers(
+	public ResponseEntity<SuccessResponse<PaginatedResponse<UserListProjection>>> getUsers(
 		@PathVariable Integer currentPage,
 		@RequestParam Integer pageSize,
 		@RequestParam(required = false) String search
 	) {
-		PaginatedResponse<GetUserDto> paginatedResponse = userService
+		PaginatedResponse<UserListProjection> paginatedResponse = userService
 			.getUsers(currentPage, pageSize, search);
 		
-		SuccessResponse<PaginatedResponse<GetUserDto>> successResponse = SuccessResponse.<PaginatedResponse<GetUserDto>>builder()
+		SuccessResponse<PaginatedResponse<UserListProjection>> successResponse = SuccessResponse
+			.<PaginatedResponse<UserListProjection>>builder()
 			.status(HttpStatus.OK.value())
 			.data(paginatedResponse)
 			.build();

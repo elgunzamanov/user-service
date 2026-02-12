@@ -9,6 +9,7 @@ public enum ErrorMessage {
 	EMAIL_ALREADY_SIGNED_UP("This email is already signed up."),
 	DEFAULT_ROLE_NOT_FOUND("Default role not found."),
 	USER_NOT_FOUND("User not found."),
+	ROLE_NOT_FOUND("Role not found."),
 	INVALID_VERIFICATION_TOKEN("Invalid  verification token");
 	
 	private final String message;
