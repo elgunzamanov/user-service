@@ -2,6 +2,7 @@ package com.bookstore.userservice.service.impl;
 
 import com.bookstore.userservice.constant.UserRole;
 import com.bookstore.userservice.dto.auth.VerificationToken;
+import com.bookstore.userservice.dto.common.AuditorInfo;
 import com.bookstore.userservice.dto.common.PaginatedResponse;
 import com.bookstore.userservice.dto.user.*;
 import com.bookstore.userservice.entity.Role;
@@ -34,7 +35,7 @@ public class UserServiceImpl implements UserService {
 	private final UserRepository userRepository;
 	private final RoleRepository roleRepository;
 	private final UserMapper userMapper;
-	private final AuditorAware<String> auditorAware;
+	private final AuditorAware<AuditorInfo> auditorAware;
 	private final PasswordEncoder passwordEncoder;
 	
 	@Override
@@ -163,8 +164,13 @@ public class UserServiceImpl implements UserService {
 			.orElseThrow(() -> new UserNotFoundException(USER_NOT_FOUND.getMessage()));
 		
 		user.setDeletedAt(LocalDateTime.now());
-		user.setDeletedBy(auditorAware.getCurrentAuditor().orElse("Anonymous"));
+		user.setDeletedBy(getCurrentAuditor().email());
 		
 		userRepository.save(user);
+	}
+	
+	private AuditorInfo getCurrentAuditor() {
+		return auditorAware.getCurrentAuditor()
+			.orElse(new AuditorInfo("Anonymous", List.of()));
 	}
 }
