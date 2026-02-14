@@ -1,3 +1,12 @@
+# ============================== SCHEMA ==============================
+CREATE DATABASE IF NOT EXISTS usersdb;
+
+DROP TABLE IF EXISTS users_roles;
+DROP TABLE IF EXISTS roles;
+DROP TABLE IF EXISTS users;
+
+USE usersdb;
+
 CREATE TABLE IF NOT EXISTS users
 (
 	id                            BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -49,30 +58,29 @@ CREATE TABLE IF NOT EXISTS users_roles
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4;
 
-# USE usersdb;
-#
-# INSERT INTO users (first_name, last_name, email, password_hash, is_verified, accept_terms, accept_terms_at, created_at,
-# 						 created_by)
-# VALUES ('Admin', 'Admin', 'admin@example.com',
-# 		  '{bcrypt}$2a$12$6PeTeBFXe9.9DfdPkibfpezXFUZlu2MRalB9wmeTrYB46BRIsYJE6', true,
-# 		  true, NOW(), NOW(), 'Anonymous'),
-# 		 ('Publisher', 'Publisher', 'publisher@example.com',
-# 		  '{bcrypt}$2a$12$.OZHG.DGZtWCmaT0q/C3qebLDLD9kXup9mXr59pESg/YQLv1nDOh6', true,
-# 		  true, NOW(), NOW(), 'Anonymous');
-#
-# INSERT INTO roles (name, created_at, created_by)
-# VALUES ('ADMIN', NOW(), 'Anonymous'),
-# 		 ('PUBLISHER', NOW(), 'Anonymous'),
-# 		 ('USER', NOW(), 'Anonymous');
-#
-# INSERT INTO users_roles (user_id, role_id)
-# VALUES (1, 1),
-# 		 (2, 2);
-#
-# INSERT INTO users (first_name, last_name, email, password_hash, created_at, created_by)
-# VALUES ('Elgun', 'Zamanov', 'elgunzamanv@gmail.com',
-# 		  '{bcrypt}$2a$12$vnTIgtuPwrqDrZAIu6hnSOz5VAtkmG8GPRSIAHs7d1FiwOk2f0Jp6', NOW(),
-# 		  'Anonymous');
-#
-# INSERT INTO users_roles (user_id, role_id)
-# VALUES (3, 3);
+# ============================== INITIAL DATA ==============================
+INSERT INTO users (first_name, last_name, email, password_hash, is_verified, accept_terms, accept_terms_at, created_at,
+						 created_by)
+VALUES ('Admin', 'Admin', 'admin@example.com',
+		  '{bcrypt}$2a$12$WgXVDQDiKLIvOlTm0aqkxeIvc.ov8mCAZwZvRHd42Le2vAwTBeRnK', true,
+		  true, NOW(), NOW(), 'Anonymous'),
+		 ('Publisher1', 'Publisher1', 'publisher1@example.com',
+		  '{bcrypt}$2a$12$WgXVDQDiKLIvOlTm0aqkxeIvc.ov8mCAZwZvRHd42Le2vAwTBeRnK', true,
+		  true, NOW(), NOW(), 'Anonymous'),
+		 ('Publisher2', 'Publisher2', 'publisher2@example.com',
+		  '{bcrypt}$2a$12$WgXVDQDiKLIvOlTm0aqkxeIvc.ov8mCAZwZvRHd42Le2vAwTBeRnK', true,
+		  true, NOW(), NOW(), 'Anonymous'),
+		 ('User', 'User', 'user@example.com',
+		  '{bcrypt}$2a$12$WgXVDQDiKLIvOlTm0aqkxeIvc.ov8mCAZwZvRHd42Le2vAwTBeRnK', true,
+		  true, NOW(), NOW(), 'Anonymous');
+
+INSERT INTO roles (name, created_at, created_by)
+VALUES ('ADMIN', NOW(), 'Anonymous'),
+		 ('PUBLISHER', NOW(), 'Anonymous'),
+		 ('USER', NOW(), 'Anonymous');
+
+INSERT INTO users_roles (user_id, role_id)
+VALUES (1, 1),
+		 (2, 2),
+		 (3, 2),
+		 (4, 3);
