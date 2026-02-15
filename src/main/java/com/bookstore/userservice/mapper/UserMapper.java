@@ -10,7 +10,6 @@ public interface UserMapper {
 	
 	GetUserDto toUserDto(User user);
 	
-	@Mapping(target = "roles", expression = "java(user.getRoles().stream().map(r -> r.getName()).toList())")
 	UserListProjection toUserListProjection(User user);
 	
 	SignUpResponse toSignUpDto(User user);

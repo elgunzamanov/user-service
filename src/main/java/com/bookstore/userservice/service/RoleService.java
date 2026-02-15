@@ -9,7 +9,6 @@ import java.util.List;
  * Provides methods to retrieve roles available in the system.
  */
 public interface RoleService {
-	
 	/**
 	 * Retrieves a list of all roles in the system.
 	 *

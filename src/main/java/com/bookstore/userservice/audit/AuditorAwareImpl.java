@@ -14,19 +14,29 @@ import java.util.List;
 import java.util.Optional;
 
 @Component("auditAwareImpl")
-public class AuditAwareImpl implements AuditorAware<AuditorInfo> {
+public class AuditorAwareImpl implements AuditorAware<String> {
 	@Override
 	@NonNull
-	public Optional<AuditorInfo> getCurrentAuditor() {
+	public Optional<String> getCurrentAuditor() {
+		return getAuditorInfo().map(AuditorInfo::email);
+	}
+	
+	@NonNull
+	public List<String> getCurrentAuditorRoles() {
+		return getAuditorInfo()
+			.map(AuditorInfo::roles)
+			.orElse(Collections.emptyList());
+	}
+	
+	private Optional<AuditorInfo> getAuditorInfo() {
 		ServletRequestAttributes attributes =
 			(ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
 		
-		if (attributes == null) {
-			return Optional.empty();
-		}
+		if (attributes == null) return Optional.empty();
 		
 		HttpServletRequest request = attributes.getRequest();
 		String email = request.getHeader("X-User-Email");
+		if (email == null) return Optional.empty();
 		
 		String rolesHeader = request.getHeader("X-User-Roles");
 		List<String> roles = rolesHeader != null
@@ -34,10 +44,6 @@ public class AuditAwareImpl implements AuditorAware<AuditorInfo> {
 			.map(String::trim)
 			.toList()
 			: Collections.emptyList();
-		
-		if (email == null) {
-			return Optional.empty();
-		}
 		
 		return Optional.of(new AuditorInfo(email, roles));
 	}

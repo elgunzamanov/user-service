@@ -1,8 +1,8 @@
 package com.bookstore.userservice.service.impl;
 
+import com.bookstore.userservice.audit.AuditorAwareImpl;
 import com.bookstore.userservice.constant.UserRole;
 import com.bookstore.userservice.dto.auth.VerificationToken;
-import com.bookstore.userservice.dto.common.AuditorInfo;
 import com.bookstore.userservice.dto.common.PaginatedResponse;
 import com.bookstore.userservice.dto.user.*;
 import com.bookstore.userservice.entity.Role;
@@ -14,7 +14,6 @@ import com.bookstore.userservice.repository.UserRepository;
 import com.bookstore.userservice.security.util.SanitizationUtil;
 import com.bookstore.userservice.service.UserService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.AuditorAware;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -35,7 +34,7 @@ public class UserServiceImpl implements UserService {
 	private final UserRepository userRepository;
 	private final RoleRepository roleRepository;
 	private final UserMapper userMapper;
-	private final AuditorAware<AuditorInfo> auditorAware;
+	private final AuditorAwareImpl auditorAwareImpl;
 	private final PasswordEncoder passwordEncoder;
 	
 	@Override
@@ -147,11 +146,13 @@ public class UserServiceImpl implements UserService {
 			.map(r -> r.getName().toUpperCase())
 			.collect(Collectors.toSet());
 		
-		Set<Role> roles = roleRepository.findByNameIn(roleNames);
+		Set<Role> foundRoles = roleRepository.findByNameIn(roleNames);
 		
-		if (roles.size() != roleNames.size()) {
+		if (foundRoles.size() != roleNames.size()) {
 			throw new RoleNotFoundException(ROLE_NOT_FOUND.getMessage());
 		}
+		
+		user.setRoles(foundRoles);
 		
 		userRepository.save(user);
 	}
@@ -164,13 +165,8 @@ public class UserServiceImpl implements UserService {
 			.orElseThrow(() -> new UserNotFoundException(USER_NOT_FOUND.getMessage()));
 		
 		user.setDeletedAt(LocalDateTime.now());
-		user.setDeletedBy(getCurrentAuditor().email());
+		user.setDeletedBy(auditorAwareImpl.getCurrentAuditor().orElse("Anonymous"));
 		
 		userRepository.save(user);
-	}
-	
-	private AuditorInfo getCurrentAuditor() {
-		return auditorAware.getCurrentAuditor()
-			.orElse(new AuditorInfo("Anonymous", List.of()));
 	}
 }
