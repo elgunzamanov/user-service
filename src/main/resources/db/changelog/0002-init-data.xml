@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+	xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+	
+	<changeSet id="4-insert-initial-data" author="bookstore">
+		<sql>
+			INSERT INTO users (first_name, last_name, email, password_hash, is_verified, accept_terms, accept_terms_at, created_at, created_by)
+			VALUES
+				('Admin', 'Admin', 'admin@example.com', '{bcrypt}$2a$12$WgXVDQDiKLIvOlTm0aqkxeIvc.ov8mCAZwZvRHd42Le2vAwTBeRnK', true, true, NOW(), NOW(), 'Anonymous'),
+				('Publisher1', 'Publisher1', 'publisher1@example.com', '{bcrypt}$2a$12$WgXVDQDiKLIvOlTm0aqkxeIvc.ov8mCAZwZvRHd42Le2vAwTBeRnK', true, true, NOW(), NOW(), 'Anonymous'),
+				('Publisher2', 'Publisher2', 'publisher2@example.com', '{bcrypt}$2a$12$WgXVDQDiKLIvOlTm0aqkxeIvc.ov8mCAZwZvRHd42Le2vAwTBeRnK', true, true, NOW(), NOW(), 'Anonymous'),
+				('User', 'User', 'user@example.com', '{bcrypt}$2a$12$WgXVDQDiKLIvOlTm0aqkxeIvc.ov8mCAZwZvRHd42Le2vAwTBeRnK', true, true, NOW(), NOW(), 'Anonymous');
+			
+			INSERT INTO roles (name, created_at, created_by)
+			VALUES
+				('ADMIN', NOW(), 'Anonymous'),
+				('PUBLISHER', NOW(), 'Anonymous'),
+				('USER', NOW(), 'Anonymous');
+			
+			INSERT INTO users_roles (user_id, role_id)
+			VALUES (1, 1), (2, 2), (3, 2), (4, 3);
+		</sql>
+	</changeSet>
+
+</databaseChangeLog>
