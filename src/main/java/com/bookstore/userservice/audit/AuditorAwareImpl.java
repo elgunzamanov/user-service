@@ -21,13 +21,6 @@ public class AuditorAwareImpl implements AuditorAware<String> {
 		return getAuditorInfo().map(AuditorInfo::email);
 	}
 	
-	@NonNull
-	public List<String> getCurrentAuditorRoles() {
-		return getAuditorInfo()
-			.map(AuditorInfo::roles)
-			.orElse(Collections.emptyList());
-	}
-	
 	private Optional<AuditorInfo> getAuditorInfo() {
 		ServletRequestAttributes attributes =
 			(ServletRequestAttributes) RequestContextHolder.getRequestAttributes();

@@ -59,6 +59,8 @@ public class UserServiceImpl implements UserService {
 		user.setPasswordHash(passwordEncoder.encode(signUpRequest.getPassword()));
 		user.setAcceptTermsAt(LocalDateTime.now());
 		user.setRoles(Set.of(userRole));
+		user.setCreatedAt(LocalDateTime.now());
+		user.setCreatedBy(sanitizedEmail);
 		
 		User savedUser = userRepository.save(user);
 		return userMapper.toSignUpDto(savedUser);
