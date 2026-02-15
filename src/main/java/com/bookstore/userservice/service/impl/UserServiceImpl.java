@@ -108,6 +108,10 @@ public class UserServiceImpl implements UserService {
 		User user = userRepository.findByEmail(email)
 			.orElseThrow(() -> new UserNotFoundException(USER_NOT_FOUND.getMessage()));
 		
+		if (user.getIsVerified().equals(Boolean.TRUE)) {
+			throw new UserAlreadyVerifiedException(USER_ALREADY_VERIFIED.getMessage());
+		}
+		
 		user.setIsVerified(true);
 		userRepository.save(user);
 	}

@@ -10,7 +10,8 @@ public enum ErrorMessage {
 	DEFAULT_ROLE_NOT_FOUND("Default role not found."),
 	USER_NOT_FOUND("User not found."),
 	ROLE_NOT_FOUND("Role not found."),
-	INVALID_VERIFICATION_TOKEN("Invalid  verification token");
+	INVALID_VERIFICATION_TOKEN("Invalid  verification token"),
+	USER_ALREADY_VERIFIED("User already verified.");
 	
 	private final String message;
 	

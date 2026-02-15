@@ -68,6 +68,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 		return buildErrorResponse(ex, HttpStatus.BAD_REQUEST, request);
 	}
 	
+	@ExceptionHandler(UserAlreadyVerifiedException.class)
+	public ResponseEntity<ErrorResponse> handleUserAlreadyVerifiedException(UserAlreadyVerifiedException ex, WebRequest request) {
+		return buildErrorResponse(ex, HttpStatus.CONFLICT, request);
+	}
+	
 	private ResponseEntity<ErrorResponse> buildErrorResponse(Exception ex, HttpStatus status, WebRequest request) {
 		ErrorResponse errorResponse = new ErrorResponse(
 			request.getDescription(false),
